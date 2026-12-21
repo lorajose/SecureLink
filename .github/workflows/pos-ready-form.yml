@@ -1,0 +1,46 @@
+name: POS Ready form
+on:
+  pull_request:
+    paths:
+      - request-visit.php
+      - .github/workflows/pos-ready-form.yml
+permissions:
+  contents: read
+jobs:
+  request-form:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Verify form and mail handoff
+        shell: bash
+        run: |
+          set -euo pipefail
+          php -l request-visit.php
+          scratch=$(mktemp -d)
+          export capture="$scratch/mail"
+          printf '#!/bin/sh\ncat > "$capture"\n' > "$scratch/sendmail"
+          chmod +x "$scratch/sendmail"
+          php -d "sendmail_path=$scratch/sendmail" -S 127.0.0.1:8071 > "$scratch/server.log" 2>&1 &
+          server=$!
+          trap 'result=$?; if (( result )); then cat "$scratch/server.log"; fi; kill "$server" 2>/dev/null || true; rm -rf "$scratch"; exit "$result"' EXIT
+          url=http://localhost:8071/request-visit.php
+          curl -fsS --retry 4 --retry-connrefused -c "$scratch/cookies" "$url?lang=es" > "$scratch/form.html"
+          grep -q 'Solicita una visita POS Ready' "$scratch/form.html"
+          token=$(sed -n 's/.*name="token" value="\([0-9a-f]\{64\}\)".*/\1/p' "$scratch/form.html")
+          test -n "$token"
+          echo "Rendered a bilingual form with a session token"
+          cookie=$(awk '$6 == "securelink_visit" {print $6 "=" $7}' "$scratch/cookies")
+          test -n "$cookie"
+          response=$(curl -sS -o /dev/null -w '%{http_code}' --cookie "$cookie" --data-urlencode "token=$token" --data-urlencode 'business=SecureLink QA' --data-urlencode 'town=Medford' --data-urlencode 'phone=631-555-0100' --data-urlencode 'issue=Synthetic QA: receipt printer test' "$url?lang=es")
+          echo "Valid submission HTTP status: $response"
+          test "$response" = 303
+          grep -qi 'info@securelink-llc.com' "$capture"
+          echo "Mail was captured by the fake transport"
+          grep -q 'Synthetic QA: receipt printer test' "$capture"
+          curl -fsS --cookie "$cookie" "$url?lang=es" > "$scratch/confirmation.html"
+          grep -q 'Solicitud enviada' "$scratch/confirmation.html"
+          rm "$capture"
+          response=$(curl -sS -o /dev/null -w '%{http_code}' --cookie "$cookie" --data-urlencode "token=$token" --data-urlencode 'business=SecureLink QA' "$url")
+          test "$response" = 400
+          test ! -e "$capture"

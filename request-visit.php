@@ -70,7 +70,7 @@ if ($method === 'POST') {
             $accepted = function_exists('mail') && @mail(
                 'info@securelink-llc.com',
                 'SecureLink POS Ready request ' . $ref,
-                quoted_printable_encode($body),
+                quoted_printable_encode(str_replace("\n", "\r\n", $body)),
                 $headers
             );
             if ($accepted) {

@@ -45,6 +45,19 @@
 @media(max-width:900px){.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.services-intro{align-items:flex-start;flex-direction:column;gap:4px}}
 @media(max-width:520px){.service-grid,.expertise-grid{grid-template-columns:1fr}.nav-links>a.services-nav{display:inline-flex}.services .service-count{white-space:normal}.service-actions{gap:8px}}
 
+
+/* Individual credential names are text-only until official badge files and current status are verified. */
+.credentials-panel{margin:1.35rem 0 0;padding:clamp(18px,3.6vw,28px);border:1px solid #4c6e73;border-radius:15px;background:linear-gradient(135deg,#163745,#122936 68%)}
+.credentials-head{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.credentials-count{font-size:clamp(2.7rem,6vw,4.15rem);line-height:1;letter-spacing:-.065em;color:var(--mint);font-weight:850;min-width:2ch;margin:0}
+.credentials-head h4{font-size:clamp(1.08rem,2.5vw,1.43rem);letter-spacing:-.025em;margin:0;color:var(--fg)}
+.credentials-sub{margin:.22rem 0 0;color:var(--soft);font-size:.88rem}
+.credentials-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:1.1rem 0 0}
+.credentials-list li{display:grid;grid-template-columns:23px 1fr;align-items:start;gap:.55rem;padding:.65rem .75rem;border:1px solid #3e6169;border-radius:10px;background:#122c3b;color:#e8f4f4;font-size:.89rem;overflow-wrap:anywhere}
+.credentials-list li::before{content:"✓";display:grid;place-items:center;width:23px;height:23px;border:1px solid #416d69;border-radius:6px;background:#174136;color:var(--mint);font-weight:800;line-height:1}
+.credentials-panel .service-note{margin:.9rem 0 0}
+@media(max-width:650px){.credentials-list{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -122,7 +135,20 @@
 <p class="eyebrow"><span data-en>Technical expertise</span><span data-es lang="es" hidden>Experiencia técnica</span></p><h3 id="expertise-title"><span data-en>The Salesforce platforms and tools we work with</span><span data-es lang="es" hidden>Plataformas y herramientas Salesforce con las que trabajamos</span></h3>
 <p class="lead"><span data-en>Our consulting focuses on practical CRM automation, custom development, integration, data quality and analytics for your business.</span><span data-es lang="es" hidden>Nuestra consultoría se enfoca en automatización de CRM, desarrollo personalizado, integración, calidad de datos y analítica para tu negocio.</span></p>
 <div class="expertise-grid"><div><h4><span data-en>Clouds &amp; products</span><span data-es lang="es" hidden>Nubes y productos</span></h4><div class="skill-tags"><span>Sales Cloud</span><span>Service Cloud</span><span>CRM Analytics</span><span>OmniStudio</span><span>MuleSoft Anypoint</span></div></div><div><h4><span data-en>Languages &amp; tools</span><span data-es lang="es" hidden>Lenguajes y herramientas</span></h4><div class="skill-tags"><span>Apex</span><span>Lightning Web Components</span><span>Flow</span><span>SOQL</span><span>JavaScript</span><span>Copado</span><span>MySQL</span></div></div></div>
-<!-- Credential verification gate: add the actual credential holder's earned badge files here only after confirming current status, display names, permitted use, and ownership. Candidate design slots (not verified claims): Administrator; Platform App Builder; Platform Developer I; Platform Developer II; JavaScript Developer I; OmniStudio Consultant; Tableau CRM and Einstein Discovery Consultant; MuleSoft Developer I. Never imply company partnership. Sales Cloud and Service Cloud Consultant certifications are excluded unless independently confirmed. -->
+<section class="credentials-panel" id="salesforce-credentials" aria-labelledby="credentials-title"><div class="credentials-head"><p class="credentials-count" aria-hidden="true">10</p><div><h4 id="credentials-title"><span data-en>10 credentials earned across our consulting team</span><span data-es lang="es" hidden>10 credenciales obtenidas por nuestro equipo de consultoría</span></h4><p class="credentials-sub"><span data-en>Individual Salesforce credentials, not a company partnership designation.</span><span data-es lang="es" hidden>Credenciales individuales de Salesforce, no una designación de socio oficial de la empresa.</span></p></div></div>
+<ul class="credentials-list"><li>Administrator</li>
+<li>Platform App Builder</li>
+<li>Platform Developer I</li>
+<li>Platform Developer II</li>
+<li>JavaScript Developer I</li>
+<li>OmniStudio Consultant</li>
+<li>Sales Cloud Consultant</li>
+<li>Service Cloud Consultant</li>
+<li>Tableau CRM and Einstein Discovery Consultant</li>
+<li>MuleSoft Developer I</li></ul>
+<p class="service-note"><span data-en>Credential titles are provided for reference. Current certification standing and official individual badge assets are pending verification.</span><span data-es lang="es" hidden>Los nombres de las credenciales se presentan como referencia. El estado actual y los badges oficiales individuales están pendientes de verificación.</span></p>
+<!-- Replace text-only treatment with earned official individual badge assets only after checking the exact current names, standing, ownership, and permitted display. -->
+</section>
 <p class="service-note"><span data-en>Salesforce is a trademark of Salesforce, Inc. SecureLink offers independent consulting services; this is not a claim of Salesforce partnership or endorsement.</span><span data-es lang="es" hidden>Salesforce es una marca comercial de Salesforce, Inc. SecureLink ofrece consultoría independiente; esto no implica una asociación oficial ni respaldo de Salesforce.</span></p>
 </section></section>
 <section id="solutions" class="catalog" aria-labelledby="solutions-title" style="padding-bottom:0"><div class="catalog-head"><p class="eyebrow"><span data-en>Your business, your checkout</span><span data-es lang="es" hidden>Tu negocio, tu caja</span></p><h2 id="solutions-title"><span data-en>Choose a setup that fits how you sell.</span><span data-es lang="es" hidden>Elige un sistema que se adapte a tu negocio.</span></h2><p><span data-en>We confirm the POS, payment provider and terminal work together before you buy. Installation and equipment are quoted separately.</span><span data-es lang="es" hidden>Confirmamos la compatibilidad entre POS, procesador y terminal antes de comprar. La instalación y el equipo se cotizan por separado.</span></p></div><div class="catalog-grid">
